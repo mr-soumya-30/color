@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChromaStudio Pro - Design System Palettes</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-200 min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-500/30">
+
+    <canvas id="bgCanvas"></canvas>
+
+    <div id="ambientLeft" class="ambient-glow top-[-100px] left-[-100px]"></div>
+    <div id="ambientRight" class="ambient-glow bottom-[-100px] right-[-100px]"></div>
+
+    <header class="w-full max-w-7xl mx-auto px-6 py-5 flex items-center justify-between border-b border-white/5 backdrop-blur-md z-10">
+        <div class="flex items-center space-x-3">
+            <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white text-base shadow-lg shadow-indigo-600/25">
+                <i class="fa-solid fa-wand-magic-sparkles text-sm animate-pulse"></i>
+            </div>
+            <div>
+                <h1 class="text-md font-bold tracking-tight text-white flex items-center gap-2">
+                    ChromaStudio <span class="text-[10px] font-semibold px-2 py-0.5 bg-white/5 text-slate-400 border border-white/10 rounded-md">PRO</span>
+                </h1>
+                <p class="text-xs text-slate-500">Interactive Design Systems Generator</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl">
+                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span>Adaptive Background Connected</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-4 md:p-8 z-10 w-full max-w-7xl mx-auto">
+        <div class="w-full max-w-4xl glass-panel rounded-3xl overflow-hidden flex flex-col md:flex-row h-[680px]">
+            
+            <div id="sidebarTrack" class="w-full md:w-20 bg-black/30 border-b md:border-b-0 md:border-r border-white/5 flex flex-row md:flex-col items-center justify-start p-4 md:py-6 gap-4 overflow-x-auto md:overflow-y-auto custom-scrollbar">
+                </div>
+
+            <div class="flex-1 flex flex-col p-6 md:p-8 overflow-hidden">
+                
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="text-[10px] font-bold tracking-widest text-indigo-400 uppercase">Design Token Space</span>
+                        <h2 id="tokenTitle" class="text-2xl font-bold text-white tracking-wide mt-0.5">Indigo</h2>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="copyEntirePalette()" class="text-xs text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 px-4 py-2 rounded-xl transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-code"></i> Copy CSS variables
+                        </button>
+                    </div>
+                </div>
+
+                <div id="shadesContainer" class="flex-1 flex flex-col space-y-2 overflow-y-auto pr-1 custom-scrollbar rounded-xl">
+                    </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="w-full text-center py-5 text-xs text-slate-600 tracking-wide border-t border-white/5 bg-black/10 z-10">
+        Click any swatch row to save its hex token to clipboard. Canvas physics react dynamically to chosen hues.
+    </footer>
+
+    <div id="toastNotification" class="hidden fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md border border-white/10 text-white text-xs font-semibold px-5 py-3 rounded-2xl shadow-2xl items-center gap-3 transition-all">
+        <div class="h-6 w-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-check text-xs animate-scale"></i>
+        </div>
+        <span id="toastMessage">Hex token mapped into clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

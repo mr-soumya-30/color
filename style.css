@@ -1,0 +1,82 @@
+/* Base typography & reset rules */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #080b11;
+    overflow-x: hidden;
+}
+
+.mono-font {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Glassmorphism panel styles */
+.glass-panel {
+    background: rgba(13, 17, 28, 0.45);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Custom animation parameters for shade entry transitions */
+.shade-row {
+    opacity: 0;
+    transform: translateX(-15px);
+    animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+                filter 0.3s ease;
+}
+
+.shade-row:hover {
+    transform: translateX(8px) scale(1.01);
+    box-shadow: -10px 0px 30px rgba(var(--active-rgb), 0.15);
+}
+
+@keyframes slideInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Background Particle Canvas constraints */
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Ambient light blobs */
+.ambient-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--active-rgb), 0.08) 0%, rgba(0,0,0,0) 70%);
+    z-index: 1;
+    pointer-events: none;
+    transition: background 1.5s ease-in-out;
+}
